@@ -1,0 +1,50 @@
+.app-footer {
+  background-color: #f0f2f5;
+  color: #5c6b77;
+  padding: 40px 24px;
+  text-align: center;
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .footer-links {
+    a {
+      color: #5c6b77;
+      text-decoration: none;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #1677ff;
+      }
+    }
+
+    .divider {
+      margin: 0 12px;
+      color: #d9d9d9;
+    }
+  }
+
+  .footer-social {
+    .social-icon {
+      font-size: 24px;
+      cursor: pointer;
+      color: #8c8c8c;
+      transition: color 0.3s;
+
+      &:hover {
+        color: #1677ff;
+      }
+    }
+  }
+
+  .footer-copyright {
+    font-size: 14px;
+    color: #8c8c8c;
+  }
+}

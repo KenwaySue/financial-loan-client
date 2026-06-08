@@ -1,0 +1,98 @@
+.auth-page {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* 这里你可以换成你们自己的背景图，或者保留这个清新的渐变色 */
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  background-size: cover;
+  background-position: center;
+
+  .auth-mask {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* 如果有背景图片，可以加上这行让背景变暗，凸显中间的卡片 */
+    /* background: rgba(255, 255, 255, 0.2); */
+    /* backdrop-filter: blur(4px); */
+  }
+
+  .auth-container {
+    width: 420px;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 2;
+    background: #ffffff;
+    transition: all 0.3s ease-in-out;
+    padding: 10px 0; // 给上下增加点呼吸感
+
+    /* 根据是登录还是注册动态调整高度 */
+    &.register-mode {
+      width: 450px; // 注册字段多，稍微拉宽一点显得不拥挤
+    }
+
+    .auth-header {
+      text-align: center;
+      margin-bottom: 30px;
+
+      .title {
+        margin: 0 0 8px 0;
+        color: #1f2937;
+        font-weight: 600;
+        letter-spacing: 1px;
+      }
+    }
+
+    // 优化输入框样式
+    .ant-input-affix-wrapper {
+      padding: 10px 14px;
+      border-radius: 8px;
+      
+      .anticon {
+        color: #8c8c8c;
+        margin-right: 6px;
+      }
+    }
+
+    // 优化按钮样式
+    .submit-btn {
+      height: 48px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 500;
+      margin-top: 10px;
+      box-shadow: 0 4px 14px rgba(22, 119, 255, 0.3);
+      
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(22, 119, 255, 0.4);
+      }
+    }
+
+    .auth-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      font-size: 14px;
+      margin-top: -10px; // 把记住密码往上提一点，和输入框靠拢
+    }
+
+    .toggle-text {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 14px;
+      color: #5c6b77;
+
+      a {
+        font-weight: 500;
+      }
+    }
+  }
+}

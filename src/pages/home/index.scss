@@ -1,0 +1,163 @@
+.api-home-page {
+    background-color: #f0f2f5;
+    min-height: calc(100vh - 64px);
+    padding-bottom: 40px;
+
+    /* 顶部 Banner 极简风 */
+    .api-banner {
+        background: linear-gradient(135deg, #001529 0%, #1677ff 100%);
+        padding: 60px 24px;
+        text-align: center;
+        color: #fff;
+        margin-bottom: 30px;
+
+        .banner-title {
+            color: #fff;
+            margin-bottom: 16px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .banner-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 16px;
+        }
+    }
+
+    /* 主体左右布局 */
+    .api-layout {
+        max-width: 1200px;
+        margin: 0 auto;
+        background: transparent;
+        display: flex;
+        gap: 24px;
+
+        @media (max-width: 768px) {
+            flex-direction: column;
+            padding: 0 16px;
+        }
+
+        /* 左侧菜单 */
+        .api-sider {
+            background: transparent !important;
+
+            .api-menu {
+                border-right: none;
+                border-radius: 12px;
+                overflow: hidden;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+                padding: 12px 0;
+
+                .ant-menu-item-group-title {
+                    font-size: 13px;
+                    color: #8c8c8c;
+                    margin-bottom: 8px;
+                }
+
+                .ant-menu-item {
+                    margin: 4px 12px;
+                    width: calc(100% - 24px);
+                    border-radius: 8px;
+                }
+            }
+        }
+
+        /* 右侧接口文档容框 */
+        .api-content {
+            flex: 1;
+
+            .api-card {
+                border-radius: 16px;
+                box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+                padding: 12px;
+
+                .api-header {
+                    margin-bottom: 24px;
+
+                    .api-title {
+                        color: #1f2937;
+                        margin-bottom: 8px;
+                    }
+
+                    .api-desc {
+                        font-size: 15px;
+                        line-height: 1.6;
+                    }
+                }
+
+                /* 接口请求路径区 */
+                .api-info-box {
+                    background-color: #f8fafc;
+                    border: 1px solid #e2e8f0;
+                    border-radius: 8px;
+                    padding: 16px 20px;
+                    margin-bottom: 32px;
+
+                    .api-path-row {
+                        display: flex;
+                        align-items: center;
+
+                        .method-tag {
+                            font-size: 14px;
+                            padding: 4px 12px;
+                            font-weight: 600;
+                            border-radius: 6px;
+                            border: none;
+                        }
+
+                        .api-path-text {
+                            font-size: 16px;
+                            font-family: 'Courier New', Courier, monospace;
+                            color: #334155;
+                            font-weight: 500;
+                        }
+                    }
+                }
+
+                /* 表格样式微调 */
+                .api-table {
+                    margin-bottom: 32px;
+
+                    .ant-table-thead>tr>th {
+                        background-color: #fafafa;
+                        color: #4b5563;
+                        font-weight: 500;
+                    }
+                }
+
+                /* JSON 代码块展示 */
+                .code-snippet {
+                    background-color: #282c34;
+                    border-radius: 12px;
+                    padding: 20px;
+                    overflow-x: auto;
+                    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+
+                    pre {
+                        margin: 0;
+
+                        code {
+                            font-family: 'Fira Code', Consolas, Monaco, 'Courier New', monospace;
+                            color: #abb2bf;
+                            font-size: 14px;
+                            line-height: 1.6;
+                        }
+                    }
+                }
+
+                .ant-divider-inner-text {
+                    font-size: 18px;
+                    font-weight: 500;
+                    color: #374151;
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+            }
+        }
+    }
+}

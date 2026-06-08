@@ -1,0 +1,97 @@
+.profile-page {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0;
+
+  .profile-card {
+    width: 100%;
+    max-width: 800px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+
+    .ant-card-head {
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .profile-form {
+      margin-top: 10px;
+
+      // 头像居中区域
+      .avatar-upload-container {
+        width: 100%;
+        /* 1. 强制占满一整行 */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        /* 2. 容器内的内容水平居中 */
+        justify-content: center;
+        margin-bottom: 40px;
+
+        .avatar-uploader {
+          display: flex;
+          justify-content: center;
+          /* 确保 Antd 外层包裹器居中 */
+          width: 100%;
+
+          // 强制复写 Antd 的默认上传框样式
+          .ant-upload.ant-upload-select-picture-circle {
+            width: 120px !important;
+            height: 120px !important;
+            border-radius: 50% !important;
+            overflow: hidden !important;
+            padding: 0 !important;
+            margin: 0 auto !important;
+            /* 3. 清除 Antd 默认的右边距，强制自身居中 */
+            display: flex !important;
+            /* 4. 让框内的“十”字图标和文字也绝对居中 */
+            align-items: center !important;
+            justify-content: center !important;
+            border: 1px dashed #d9d9d9;
+            background-color: #fafafa;
+          }
+
+          // 修复上传图片的尺寸
+          .avatar-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; // 完美裁剪填充
+            border-radius: 50%;
+            display: block;
+          }
+        }
+
+        .avatar-tip {
+          margin-top: 12px;
+          color: #8c8c8c;
+          font-size: 13px;
+          text-align: center;
+        }
+      }
+
+      // 字段双列网格排版 (美观的 C 端排版)
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 32px;
+
+        // 如果屏幕小，就变成单列
+        @media (max-width: 600px) {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .submit-action {
+        margin-top: 24px;
+        text-align: center;
+
+        .save-btn {
+          width: 200px;
+          border-radius: 8px;
+          font-weight: 500;
+        }
+      }
+    }
+  }
+}

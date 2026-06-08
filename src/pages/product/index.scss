@@ -1,0 +1,514 @@
+.home-page {
+    /* 调整为极简清透的背景色，贴合 Ant Design 体系 */
+    background-color: #f8f9fa;
+    min-height: calc(100vh - 64px);
+    padding: 32px 24px;
+
+    .home-banner {
+        margin-bottom: 30px;
+        /* 改为30px，给搜索框留空间 */
+        text-align: center;
+
+        .banner-title {
+            margin-bottom: 8px;
+            color: #1f2937;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .banner-subtitle {
+            font-size: 16px;
+        }
+    }
+
+
+
+    /* ========== 新增：高级悬浮搜索栏样式 ========== */
+    .search-container {
+        max-width: 900px;
+        margin: 0 auto 40px;
+        background: #ffffff;
+        padding: 16px 24px;
+        border-radius: 20px;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+        transition: box-shadow 0.3s ease;
+
+        &:hover {
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        }
+
+        .search-form {
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap;
+            gap: 12px;
+
+            @media (max-width: 768px) {
+                flex-wrap: wrap;
+            }
+
+            .ant-form-item {
+                margin-right: 0;
+                margin-bottom: 0;
+            }
+
+            .search-item {
+                flex: 1;
+
+                @media (max-width: 768px) {
+                    flex: 0 0 100%;
+                    margin-bottom: 12px !important;
+                }
+
+                .c-input {
+                    border-radius: 12px;
+                    border: 1px solid #f0f0f0;
+                    background: #fafafa;
+                    box-shadow: none;
+
+                    &:hover,
+                    &:focus {
+                        background: #ffffff;
+                        border-color: #1677ff;
+                    }
+
+                    input {
+                        background: transparent;
+                    }
+                }
+            }
+
+            .search-action {
+                display: flex;
+                align-items: center;
+
+                @media (max-width: 768px) {
+                    width: 100%;
+                    justify-content: flex-end;
+                }
+
+                .search-btn {
+                    border-radius: 12px;
+                    margin-right: 12px;
+                    background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+                    border: none;
+                    font-weight: 500;
+                }
+
+                .reset-btn {
+                    border-radius: 12px;
+                }
+            }
+        }
+    }
+
+    /* ========== 搜索栏样式结束 ========== */
+    .empty-tips {
+        width: 100%;
+        text-align: center;
+        padding: 100px 0;
+        color: #999;
+        font-size: 16px;
+    }
+
+    .product-grid {
+        margin: 0 auto;
+        max-width: 1400px;
+    }
+
+    .product-card {
+        border-radius: 16px;
+        border: 1px solid transparent;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+
+        &:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            transform: translateY(-6px);
+            border-color: rgba(22, 119, 255, 0.1);
+        }
+
+        .ant-card-body {
+            padding: 20px;
+        }
+
+        .ant-card-actions {
+            border-top: none;
+            padding: 0 16px 16px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* 两个按钮之间的间距 */
+
+            >li {
+                margin: 0;
+                padding: 0;
+                flex: 1;
+                /* 让两个按钮平分空间，如果是1个按钮则占满 */
+                width: auto !important;
+                /* 覆盖原有框架的 width 百分比 */
+            }
+
+            .action-btn {
+                width: 100%;
+                border-radius: 8px;
+                font-weight: 500;
+                height: 38px;
+                font-size: 14px;
+                padding: 0 4px;
+                /* 缩小内边距防止文字超长截断 */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .buy-btn {
+                background: linear-gradient(135deg, #1677ff 0%, #0958d9 100%);
+                border: none;
+
+                &:hover {
+                    opacity: 0.9;
+                }
+            }
+
+            .edit-btn {
+                color: #1677ff;
+                border-color: #1677ff;
+                background-color: #f0f5ff;
+
+                &:hover {
+                    background-color: #e6f4ff;
+                }
+            }
+        }
+
+
+        .img-wrapper {
+            height: 240px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            background-color: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover; // 改为 cover 铺满，如果你的商品图是白底可以考虑用 contain
+                transition: transform 0.4s ease;
+            }
+
+            .stock-tag {
+                position: absolute;
+                top: 16px;
+                right: 16px;
+                border-radius: 4px;
+                font-weight: 500;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            .sold-out-mask {
+                position: absolute;
+                inset: 0;
+                background: rgba(255, 255, 255, 0.8);
+                backdrop-filter: blur(2px);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 22px;
+                font-weight: bold;
+                color: #999;
+                letter-spacing: 2px;
+            }
+        }
+
+        &:hover .img-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .product-info {
+            .info-header {
+                margin-bottom: 8px;
+
+                .category-tag {
+                    border-radius: 4px;
+                    margin: 0;
+                }
+            }
+
+            .product-name {
+                margin-top: 0;
+                margin-bottom: 16px;
+                font-size: 16px;
+                color: #1f2937;
+                height: 44px;
+                line-height: 22px;
+                font-weight: 600;
+            }
+
+            .price-box {
+                display: flex;
+                align-items: baseline;
+                color: #ff4d4f;
+
+                .currency-symbol {
+                    font-size: 14px;
+                    margin-right: 2px;
+                    color: #ff4d4f;
+                }
+
+                .current-price {
+                    font-size: 24px;
+                    font-weight: bold;
+                    color: #ff4d4f;
+                }
+
+                .original-price {
+                    font-size: 13px;
+                    margin-left: 8px;
+                }
+            }
+        }
+    }
+}
+
+/* =========================================
+   全局模态框美化覆盖 (仅针对带有 beautiful-modal 的弹窗)
+========================================= */
+.beautiful-modal {
+    .ant-modal-content {
+        padding: 0; // 移除默认 padding
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .ant-modal-close {
+        top: 20px;
+        right: 20px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 50%;
+
+        &:hover {
+            background: rgba(0, 0, 0, 0.1);
+        }
+    }
+}
+
+/* 购买详情模态框特有样式 */
+.buy-modal {
+    .buy-modal-container {
+        display: flex;
+        flex-direction: column;
+
+        .buy-modal-content {
+            display: flex;
+            padding: 32px;
+            gap: 32px;
+
+            @media (max-width: 576px) {
+                flex-direction: column;
+                padding: 24px;
+            }
+
+            .modal-img-box {
+                flex: 0 0 280px;
+                height: 280px;
+                border-radius: 12px;
+                overflow: hidden;
+                background-color: #f9f9f9;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .modal-info-box {
+                flex: 1;
+
+                .m-product-name {
+                    margin-top: 0;
+                    margin-bottom: 12px;
+                    font-size: 20px;
+                    color: #1f2937;
+                    line-height: 1.4;
+                }
+
+                .m-price-row {
+                    color: #ff4d4f;
+                    margin-bottom: 16px;
+                    display: flex;
+                    align-items: baseline;
+
+                    .m-price-symbol {
+                        font-size: 16px;
+                        font-weight: bold;
+                        margin-right: 4px;
+                    }
+
+                    .m-price-num {
+                        font-size: 32px;
+                        font-weight: 700;
+                    }
+
+                    .m-price-unit {
+                        font-size: 14px;
+                        color: #999;
+                        margin-left: 8px;
+                    }
+                }
+
+                .product-detail {
+                    color: #666;
+                    font-size: 14px;
+                    line-height: 1.6;
+                }
+
+                .quantity-section {
+                    .q-label {
+                        font-size: 14px;
+                        color: #333;
+                        margin-bottom: 12px;
+                        font-weight: 500;
+                    }
+
+                    .q-control {
+                        display: flex;
+                        align-items: center;
+                        gap: 16px;
+
+                        .stock-info {
+                            font-size: 13px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .buy-modal-footer {
+            padding: 20px 32px;
+            background: #fafafa;
+            border-top: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .total-price-box {
+                font-size: 16px;
+
+                .total-price {
+                    color: #ff4d4f;
+                    font-size: 24px;
+                    font-weight: bold;
+                }
+            }
+
+            .action-group {
+                display: flex;
+                gap: 12px;
+
+                .cancel-btn {
+                    border-radius: 8px;
+                }
+
+                .submit-btn {
+                    border-radius: 8px;
+                    background: linear-gradient(135deg, #ff4d4f 0%, #ff7875 100%);
+                    border: none;
+                    box-shadow: 0 4px 10px rgba(255, 77, 79, 0.3);
+
+                    &:hover {
+                        opacity: 0.9;
+                        transform: translateY(-1px);
+                    }
+                }
+            }
+        }
+    }
+}
+
+/* 扫码支付模态框特有样式 */
+.qr-modal {
+    .qr-modal-container {
+        padding: 40px 32px;
+        text-align: center;
+        background: linear-gradient(180deg, #f0f5ff 0%, #ffffff 120px); // 顶部柔和渐变背景
+
+        .qr-header {
+            margin-bottom: 24px;
+
+            .safe-icon {
+                font-size: 36px;
+                color: #52c41a;
+                margin-bottom: 12px;
+            }
+
+            .qr-title {
+                margin: 0 0 4px 0;
+                font-size: 20px;
+                color: #1f2937;
+            }
+
+            .qr-subtitle {
+                font-size: 14px;
+            }
+        }
+
+        .pay-amount-box {
+            margin-bottom: 24px;
+            color: #1f2937;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+
+            .symbol {
+                font-size: 20px;
+                font-weight: bold;
+                margin-right: 4px;
+            }
+
+            .amount {
+                font-size: 40px;
+                font-weight: 800;
+                letter-spacing: -1px;
+            }
+        }
+
+        .qr-code-wrapper {
+            background: #fff;
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            border: 1px solid #f0f0f0;
+            display: inline-block;
+            margin-bottom: 32px;
+
+            .scan-tip {
+                margin-top: 16px;
+                color: #1677ff;
+                font-size: 13px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 6px;
+                background: #e6f4ff;
+                padding: 6px 12px;
+                border-radius: 20px;
+            }
+        }
+
+        .mock-pay-btn {
+            height: 48px;
+            border-radius: 24px;
+            font-size: 16px;
+            font-weight: 500;
+        }
+    }
+}
